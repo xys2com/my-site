@@ -306,7 +306,7 @@ const createFirefly = function (useCopy: boolean = false, index: number) {
   let copyIndex = random(0, 2);
   const copyItem = this.fireflies[copyIndex];
   const maxType = random(1, 100) == 1;
-  const radius = maxType ? random(30, 100) : random(30, 600) / 30;
+  const radius = maxType ? random(40, 120) : random(30, 600) / 30;
   const imgType = random(0, 1);
   const frame = useCopy
     ? copyItem.frame + random(-120, 120)
