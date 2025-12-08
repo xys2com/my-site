@@ -116,7 +116,7 @@
             values="1 0 0 0 0 
                 0 1 0 0 0 
                 0 0 1 0 0 
-                0 0 0 .7 0"
+                0 0 0 .8 0"
           />
           <feMerge>
             <feMergeNode in="semiTransparentText" />

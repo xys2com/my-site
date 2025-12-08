@@ -6,7 +6,9 @@
 -->
 <template>
   <!-- 183 -->
-  <div class="horse" :style="`background-position:${$left}px 0;`"></div>
+  <div class="horse" :style="`background-position:${$left}px 0;`">
+    <div class="shadow" :style="`background-position:${$left}px 0;`"></div>
+  </div>
 </template>
 <script lang="ts" setup>
 const count = ref(0);
@@ -38,15 +40,25 @@ onUnmounted(() => {
 <style lang="scss" scoped>
 @mixin scaleN($n) {
   transform: scale($n);
-  bottom: calc((-122px * (1 - $n)) / 2 + 10px);
+  top: calc((-122px * (1 - $n)) / 2 + 10px);
   right: calc((-183px * (1 - $n)) / 2 + 10px);
 }
 .horse {
   width: 183px;
   height: 122px;
-  overflow: hidden;
   background: url("@/assets/imgs/horse.png");
   position: absolute;
   @include scaleN(0.35);
+  .shadow {
+    content: "";
+    display: flex;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: url("@/assets/imgs/horse.png");
+    position: absolute;
+    transform: scaleY(-1) translateY(-78%);
+    filter: blur(10px);
+  }
 }
 </style>
