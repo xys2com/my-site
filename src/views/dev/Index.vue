@@ -30,7 +30,7 @@ const view = reactive({
   svg: false,
   bullet: false,
   curriculumVitae: false,
-  horse: false,
+  horse: true,
   html: false,
 });
 

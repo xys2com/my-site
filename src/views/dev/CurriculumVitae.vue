@@ -133,7 +133,8 @@ const UniMM = (DPI / 96) * 3.78; // 1mm 的像素
 
 // a4纸宽度/高度
 const $Width = UniMM * 210;
-const $Height = ((UniMM * 297) / 4) * 3;
+// const $Height = UniMM * 297;
+const $Height = document.body.clientHeight - 80;
 // a4 padding
 const $PaddingVertical = 8 + 3 * UniMM;
 const $PaddingAcross = 8 + 7 * UniMM;

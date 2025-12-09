@@ -11,15 +11,15 @@ const createFirefly = () => {
   const height = document.body.clientHeight;
   const width = document.body.clientWidth;
   fireflyInstance.value = new Firefly({
-    count: 2048,
+    count: 1024,
     el: ".firefly",
     sx: 0,
     sy: document.body.clientHeight,
     ex: width,
     ey: height,
     speed: 1,
-    mousedownSpeedRatio: 10,
-    createSpeed: 512,
+    mousedownSpeedRatio: 30,
+    createSpeed: 256,
     followMouse: true,
     success: async () => {
       await nextTick();

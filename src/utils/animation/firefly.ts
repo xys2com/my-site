@@ -57,12 +57,12 @@ const fireflyImg = function (type) {
   return canvas;
 };
 
-// 获取圆内随机点位
-const getCircleRandomPoint = (cx, cy, r) => {
+// 获取圆内随机点位 inc 取圆上
+const getCircleRandomPoint = (cx, cy, r, inc = false) => {
   // 随机角度
   const angle = Math.random() * Math.PI * 2;
   // 极坐标
-  const radius = r * Math.sqrt(Math.random());
+  const radius = inc ? r : r * Math.sqrt(Math.random());
   // 转换到直角坐标
   const x = cx + radius * Math.cos(angle);
   const y = cy + radius * Math.sin(angle);
@@ -166,7 +166,7 @@ const init = function () {
   }, 1e3 * 5);
   this.mouseMove = throttle(($event) => {
     this.updatePoi($event);
-  }, 50);
+  }, 1e3 / 60);
   if (this.followMouse)
     this.canvas.addEventListener("mousemove", this.mouseMove);
   if (this.followMouse) {
@@ -230,20 +230,20 @@ const createPathRandom = function (dotNum: number = 20) {
   let paths: Poi[] = [];
   let fourPois = [
     {
-      x: this.maxPoi.x / 3,
-      y: this.maxPoi.y / 3,
+      x: 0,
+      y: 0,
     },
     {
-      x: (this.maxPoi.x / 3) * 2,
-      y: this.maxPoi.y / 3,
+      x: this.maxPoi.x,
+      y: 0,
     },
     {
-      x: (this.maxPoi.x / 3) * 2,
-      y: (this.maxPoi.y / 3) * 2,
+      x: this.maxPoi.x,
+      y: this.maxPoi.y,
     },
     {
-      x: this.maxPoi.x / 3,
-      y: (this.maxPoi.y / 3) * 2,
+      x: 0,
+      y: this.maxPoi.y,
     },
   ];
   paths.push(fourPois[random(0, 3)]);
@@ -257,13 +257,13 @@ const createPathRandom = function (dotNum: number = 20) {
 
 // 递增到最大值产生路径
 const createPathIncreasing = function () {
-  let nowx: number = this.maxPoi.x / 3;
+  let nowx: number = 0;
   let paths: Poi[] = [];
   paths.push(this.startPoi);
-  const maxx: number = (this.maxPoi.x / 3) * 2;
+  const maxx: number = this.maxPoi.x;
   const stepx: number = maxx / 20;
-  const miny = this.maxPoi.y / 3;
-  const maxy: number = (this.maxPoi.y / 3) * 2;
+  const miny = 0;
+  const maxy: number = this.maxPoi.y;
   while (nowx < maxx) {
     let x: number = random(nowx, nowx + stepx);
     let y: number = random(miny, maxy);
@@ -303,10 +303,9 @@ const createPathIncreasing = function () {
 //
 const createFirefly = function (useCopy: boolean = false, index: number) {
   // index 越小 t与 copy path的偏差越大
-  let copyIndex = random(0, 2);
+  let copyIndex = random(0, 0);
   const copyItem = this.fireflies[copyIndex];
-  const maxType = random(1, 100) == 1;
-  const radius = maxType ? random(40, 120) : random(30, 600) / 30;
+  const radius = random(30, 150) / 30;
   const imgType = random(0, 1);
   const frame = useCopy
     ? copyItem.frame + random(-120, 120)
@@ -319,7 +318,7 @@ const createFirefly = function (useCopy: boolean = false, index: number) {
   const alpha = random(2, 10) / 10; // 初始透明度
   const flashV = random(2, 6) / 500; // 闪烁速度
 
-  const offset = random(100);
+  const offset = random(-30, 30);
   //
   const paths = !useCopy
     ? this.pathRandom
@@ -461,8 +460,9 @@ const flyPath = function (item, index) {
       // 放入两个后置点位
       const x = this.mousePoi.x;
       const y = this.mousePoi.y;
-      paths.push(getCircleRandomPoint(x, y, random(-100, 100)));
-      paths.push(getCircleRandomPoint(x, y, random(-100, 100)));
+      const oft = random(100) > 98 ? 200 : 50;
+      paths.push(getCircleRandomPoint(x, y, random(-oft, oft)));
+      paths.push(getCircleRandomPoint(x, y, random(-oft, oft)));
     }
     // 如果路径已经走完两个点位
     if (pathIndex >= 3) {
@@ -479,16 +479,16 @@ const flyPath = function (item, index) {
 };
 
 const fly = function () {
-  this.context.clearRect(0, 0, this.canvas.width, this.canvas.height);
+  // this.context.clearRect(0, 0, this.canvas.width, this.canvas.height);
 
-  // const ctx = this.context;
-  // ctx.save();
-  // let grd = ctx.createLinearGradient(0, 0, 1, this.maxPoi.y);
-  // grd.addColorStop(0, "#04042633");
-  // grd.addColorStop(1, "#061b5e33");
-  // ctx.fillStyle = grd;
-  // ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
-  // ctx.restore();
+  const ctx = this.context;
+  ctx.save();
+  let grd = ctx.createLinearGradient(0, 0, 1, this.maxPoi.y);
+  grd.addColorStop(0, "#02021366");
+  grd.addColorStop(1, "#030e5e66");
+  ctx.fillStyle = grd;
+  ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+  ctx.restore();
   this.fireflies.forEach((item, index) => {
     this.flyPath(item, index);
   });
